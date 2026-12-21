@@ -1,7 +1,5 @@
 #!/bin/bash
 
-source "$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)/scripts/lib/common.sh"
-
 _PATCH_SERVICES_SIGNATURES() {
     if [ "$#" -ne 1 ]; then
         echo -e "Usage: ${FUNCNAME[0]} <EXTRACTED_SERVICES_DIRECTORY>"
@@ -23,7 +21,7 @@ _PATCH_SERVICES_SIGNATURES() {
         return 1
     fi
 
-    python3 "${QT_DIR}/ProjectDozG/patches/signature/patch_services.py" "$SERVICES_DIR" "$CERT_SIGNATURE"
+    python3 "${QT_DIR}/LofiA15/patches/signature/patch_services.py" "$SERVICES_DIR" "$CERT_SIGNATURE"
 }
 
 _PATCH_CAN_JOIN_SHARED_USER_ID() {
