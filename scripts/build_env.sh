@@ -2713,8 +2713,11 @@ APPLY_LOFIA15() {
                     export WORK_DIR="$WORK"
                     export JAR_DIR="$decompiled_dir"
                     export MOD_DIR="$item_dir"
-                    [ -n "$py_script" ] && python3 "$py_script" "$decompiled_dir"
-                    [ -f "${item_dir}/customize.sh" ] && source "${item_dir}/customize.sh"
+                    if [ -f "${item_dir}/customize.sh" ]; then
+                        source "${item_dir}/customize.sh"
+                    elif [ -n "$py_script" ]; then
+                        python3 "$py_script" "$decompiled_dir"
+                    fi
                 )
                 RECOMPILE "$APKTOOL_JAR" "$FW_DIR" "$decompiled_dir" "$WORK"
                 [ -f "${WORK}/${target_jar}" ] && mv -f "${WORK}/${target_jar}" "${FW_DIR}/"
