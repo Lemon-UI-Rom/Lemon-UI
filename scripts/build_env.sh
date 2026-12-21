@@ -2664,6 +2664,72 @@ ADD_SMART_SUGGESTIONS() {
 }
 
 
+APPLY_LOFIA15() {
+    local EXTRACTED_FIRM_DIR="$1"
+    local LOFIA15_DIR="${QT_DIR}/LofiA15"
+    [ -d "$LOFIA15_DIR" ] || return 0
+
+    local FW_DIR="${EXTRACTED_FIRM_DIR}/system/system/framework"
+    local WORK="${QT_DIR}/WORK"
+    local APKTOOL_JAR="${QT_DIR}/bin/java/apktool.jar"
+    local ONEUI=$(GET_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.build.version.oneui")
+
+    local category item_dir target_jar py_script jar_base decompiled_dir req_ver
+    for category in patches mods; do
+        [ -d "${LOFIA15_DIR}/${category}" ] || continue
+        for item_dir in "${LOFIA15_DIR}/${category}"/*; do
+            [ -d "$item_dir" ] || continue
+            [ -f "${item_dir}/customize.sh" ] || [ -f "${item_dir}/patch_services.py" ] || [ -f "${item_dir}/patch_framework.py" ] || continue
+
+            if [ -f "${item_dir}/version.txt" ]; then
+                req_ver="$(tr -d '[:space:]' < "${item_dir}/version.txt")"
+                if [ -n "$req_ver" ] && [ "$ONEUI" != "$req_ver" ]; then
+                    echo -e "- Skipping LofiA15 ${category}: $(basename "$item_dir") (requires OneUI $req_ver, got $ONEUI)"
+                    continue
+                fi
+            fi
+
+            echo -e "- Running LofiA15 ${category}: $(basename "$item_dir")"
+            target_jar=""
+            py_script=""
+
+            if [ -f "${item_dir}/patch_services.py" ]; then
+                target_jar="services.jar"
+                py_script="${item_dir}/patch_services.py"
+            elif [ -f "${item_dir}/patch_framework.py" ]; then
+                target_jar="framework.jar"
+                py_script="${item_dir}/patch_framework.py"
+            fi
+
+            if [ -n "$target_jar" ]; then
+                jar_base="${target_jar%.jar}"
+                decompiled_dir="${WORK}/${jar_base}"
+                if [ ! -d "$decompiled_dir" ]; then
+                    INSTALL_FRAMEWORK "$APKTOOL_JAR" "${FW_DIR}/framework-res.apk"
+                    DECOMPILE "$APKTOOL_JAR" "$FW_DIR" "${FW_DIR}/${target_jar}" "$WORK"
+                fi
+                (
+                    export FIRM_DIR="$EXTRACTED_FIRM_DIR"
+                    export WORK_DIR="$WORK"
+                    export JAR_DIR="$decompiled_dir"
+                    export MOD_DIR="$item_dir"
+                    [ -n "$py_script" ] && python3 "$py_script" "$decompiled_dir"
+                    [ -f "${item_dir}/customize.sh" ] && source "${item_dir}/customize.sh"
+                )
+                RECOMPILE "$APKTOOL_JAR" "$FW_DIR" "$decompiled_dir" "$WORK"
+                [ -f "${WORK}/${target_jar}" ] && mv -f "${WORK}/${target_jar}" "${FW_DIR}/"
+            else
+                (
+                    export FIRM_DIR="$EXTRACTED_FIRM_DIR"
+                    export MOD_DIR="$item_dir"
+                    source "${item_dir}/customize.sh"
+                )
+            fi
+        done
+    done
+}
+
+
 APPLY_CUSTOM_FEATURES() {
     echo " "
 
@@ -2678,6 +2744,7 @@ APPLY_CUSTOM_FEATURES() {
 
     APPLY_AI_PORT "$EXTRACTED_FIRM_DIR"
     ADD_SMART_SUGGESTIONS "$EXTRACTED_FIRM_DIR"
+    APPLY_LOFIA15 "$EXTRACTED_FIRM_DIR"
 
     if [ -d "${QT_DIR}/LemonUI/useful_things" ]; then
         cp -a "${QT_DIR}/LemonUI/useful_things/." "${QT_DIR}/OUT"
