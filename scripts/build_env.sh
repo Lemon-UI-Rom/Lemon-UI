@@ -3190,6 +3190,7 @@ APPLY_CUSTOM_FEATURES() {
 	fi
 	BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "dalvik.vm.background-dex2oat-cpu-set" "0,1,2,3"
 	BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "dalvik.vm.background-dex2oat-threads" "4"
+	BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "boot.fps" "24"
 	
 	echo -e "- Disable asks"
 	BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.build.official.release" "false"
