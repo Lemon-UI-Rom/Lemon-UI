@@ -42,39 +42,31 @@ WGET_DOWNLOAD() {
         exit 1
     }
 
-    local FILE=$(basename "${URL%%\?*}")
-    local OUT="$OUT_DIR/$FILE"
+    local UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+    local MAX_ATTEMPTS=6
+    local ATTEMPT WAIT
 
-    if ! wget --spider -q "$URL"; then
-        echo "- File is not downloadable:"
-        echo "    $URL"
-        exit 1
-    fi
+    echo "- Downloading from: $URL"
 
-    echo "- Downloading: $FILE"
-
-    wget --no-check-certificate -q -O "$OUT" "$URL" &
-    local PID=$!
-
-    local SPINNER='|/-\'
-    local i=0
-
-    while kill -0 "$PID" 2>/dev/null; do
-        printf '\r- Downloading... %s' "${SPINNER:i++%4:1}"
-        sleep 0.2
+    for ATTEMPT in $(seq 1 "$MAX_ATTEMPTS"); do
+        echo "- Attempt $ATTEMPT/$MAX_ATTEMPTS..."
+        rm -f "$OUT_DIR"/*.zip
+        if wget --no-check-certificate --content-disposition \
+                --user-agent="$UA" \
+                --tries=3 --waitretry=20 --retry-on-http-error=429,503 \
+                -nv -P "$OUT_DIR" "$URL" && [ -n "$(find "$OUT_DIR" -maxdepth 1 -type f -size +0c)" ]; then
+            echo "- Download completed."
+            return 0
+        fi
+        if [ "$ATTEMPT" -lt "$MAX_ATTEMPTS" ]; then
+            WAIT=$((ATTEMPT * 45))
+            echo "- Download failed, retrying in ${WAIT}s..."
+            sleep "$WAIT"
+        fi
     done
 
-    wait "$PID"
-    local STATUS=$?
-
-    if [ "$STATUS" -ne 0 ]; then
-        echo
-        echo "- Download failed"
-        rm -f "$OUT"
-        exit 1
-    fi
-
-    printf '\r- Download completed: %s\n' "$OUT"
+    echo "- Download failed after $MAX_ATTEMPTS attempts"
+    exit 1
 }
 
 
