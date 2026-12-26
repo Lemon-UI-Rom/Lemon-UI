@@ -3215,6 +3215,12 @@ APPLY_CUSTOM_FEATURES() {
 		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.factory.model" "SM-S711B"
 		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.surface_flinger.supports_background_blur" "1"
 	fi
+	
+	if [ "$STOCK_DEVICE" = "a02q-m02q" ]; then
+		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.lmk.use_psi" "false"
+		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.factory.model" "SM-A025F"
+		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.surface_flinger.supports_background_blur" "1"
+	fi
 
 	local ONEUI=$(GET_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.build.version.oneui")
 
