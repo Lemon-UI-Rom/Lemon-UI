@@ -2615,6 +2615,7 @@ APPLY_AI_PORT() {
     case "$ONEUI" in
         900*) PORT_NAME="ai_port_9" ;;
         800*) PORT_NAME="ai_port_8" ;;
+		50*) PORT_NAME="ai_port_5" ;;
         *)  return 0 ;;
     esac
 
@@ -2911,6 +2912,10 @@ APPLY_CUSTOM_FEATURES() {
 		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system_ext" "dalvik.vm.dex2oat64.enabled" "true"
 		BUILD_PROP "$EXTRACTED_FIRM_DIR" "product" "dalvik.vm.dex2oat64.enabled" "true"
 	fi
+	BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "dalvik.vm.background-dex2oat-cpu-set" "0,1,2,3"
+	BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "dalvik.vm.background-dex2oat-threads" "4"
+	
+	echo -e "- Disable asks"
 	BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.build.official.release" "false"
 
 	echo -e "- Adding multiuser mode."
