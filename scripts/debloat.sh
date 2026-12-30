@@ -6,7 +6,7 @@ DEBLOAT_APPS=(
 "HMT" "FactoryCameraFB" "WlanTest" "AirGlance" "AirReadingGlass" "GameHome" 
 "AndroidGlassesCore" "SOAgent77" "ARCore" "ARDrawing" "ARZone"
 "SingleTakeService" "BlockchainBasicKit" "Cameralyzer" 
-"DictDiotekForSec" "EasymodeContactsWidget81"
+"DictDiotekForSec" "EasymodeContactsWidget81" "SamsungPayStubMini"
 "Fast" "FunModeSDK" "GearManagerStub" "KidsHome_Installer"
 "LinkSharing_v11" "LiveDrawing" "MAPSAgent" "MdecService"
 "MinusOnePage" "MoccaMobile" "Netflix_stub" "Notes40"
