@@ -3183,7 +3183,7 @@ APPLY_CUSTOM_FEATURES() {
 		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "dalvik.vm.background-dex2oat-threads" "4"
 	fi
 	BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "boot.fps" "24"
-	BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "sys.use_fifo_ui" "1"
+	#BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "sys.use_fifo_ui" "1"
 	BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "pm.dexopt.install-fast" "speed-profile"
 	BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "sys.perf.boostopt" "true"
 	BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "sys.perf.viboost" "true"
