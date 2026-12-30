@@ -3222,6 +3222,8 @@ APPLY_CUSTOM_FEATURES() {
 		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.surface_flinger.supports_background_blur" "1"
 	fi
 	
+	local ONEUI=$(GET_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.build.version.oneui")
+
 	if [ "$STOCK_DEVICE" = "a02q-m02q" ]; then
 		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.lmk.use_psi" "false"
 		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.factory.model" "SM-A025F"
@@ -3239,9 +3241,14 @@ APPLY_CUSTOM_FEATURES() {
 				echo "    setprop sys.usb.config adb"
 			} >> "$USB_RC"
 		fi
+		if [[ "$ONEUI" =~ ^[0-9]+$ ]] && [ "$ONEUI" -ge 50100 ]; then
+			local LIBPSI="${EXTRACTED_FIRM_DIR}/system/system/lib64/libPSI.so"
+			if [ -f "$LIBPSI" ]; then
+				mv -f "$LIBPSI" "${EXTRACTED_FIRM_DIR}/system/system/lib64/libpsi.so"
+				echo -e "- Renamed libPSI.so to libpsi.so"
+			fi
+		fi
 	fi
-
-	local ONEUI=$(GET_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.build.version.oneui")
 
 	if [ "$ONEUI" = "80000" ]; then
 		echo -e "- Fixing ril in oneui 8.0"
