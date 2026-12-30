@@ -3175,19 +3175,8 @@ APPLY_CUSTOM_FEATURES() {
 
 	
 	echo -e "- Adding tweaks."
-	if [ "$STOCK_DEVICE_CHIPSET" = "MediaTek" ]; then
-		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "dalvik.vm.background-dex2oat-cpu-set" "0,1"
-		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "dalvik.vm.background-dex2oat-threads" "2"
-	else
-		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "dalvik.vm.background-dex2oat-cpu-set" "0,1,2,3"
-		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "dalvik.vm.background-dex2oat-threads" "4"
-	fi
 	BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "boot.fps" "24"
-	#BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "sys.use_fifo_ui" "1"
 	BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "pm.dexopt.install-fast" "speed-profile"
-	BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "sys.perf.boostopt" "true"
-	BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "sys.perf.viboost" "true"
-	BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "sys.perf.dynamic_boost" "true"
 	BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.oem_unlock_supported" "0"
 	
 	echo -e "- Disable asks"
@@ -3226,6 +3215,16 @@ APPLY_CUSTOM_FEATURES() {
 		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.midas.device" "a24"
 		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.factory.model" "SM-S711B"
 		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.surface_flinger.supports_background_blur" "1"
+		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "sys.use_fifo_ui" "1"
+		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "dalvik.vm.background-dex2oat-cpu-set" "0,1"
+		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "dalvik.vm.background-dex2oat-threads" "2"
+		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "sys.use_fifo_ui" "1"
+		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "sys.perf.boostopt" "true"
+		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "sys.perf.viboost" "true"
+		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "sys.perf.dynamic_boost" "true"
+	else
+		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "dalvik.vm.background-dex2oat-cpu-set" "0,1,2,3"
+		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "dalvik.vm.background-dex2oat-threads" "4"
 	fi
 	
 	local ONEUI=$(GET_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.build.version.oneui")
