@@ -3190,25 +3190,31 @@ APPLY_CUSTOM_FEATURES() {
 	echo -e "- Adding multiuser mode."
 	BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "fw.max_users" "5"
 	BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "fw.show_multiuserui" "1"
-	
-	#echo -e "- Adding debug stuff."
-	#BUILD_PROP "$EXTRACTED_FIRM_DIR" "product" "persist.sys.usb.config" "adb"
-	#BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.adb.secure" "0"
-	#BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.logd.kernel" "true"
-	#BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "persist.log.semlevel" "true"
-	#USB_RC="${EXTRACTED_FIRM_DIR}/system/system/etc/init/hw/init.usb.rc"
-	#if [ -f "$USB_RC" ] && ! grep -q "persist.vendor.radio.port_index" "$USB_RC"; then
-	#	{
-	#		echo ""
-	#		echo 'on property:persist.vendor.radio.port_index=""'
-	#		echo "    setprop sys.usb.config adb"
-	#	} >> "$USB_RC"
-	#fi
 
-	echo -e "- Adding spoofer."
-	BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.product.device" "m2s"
-	BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.product.system.model" "SM-S947B"
-	BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.product.system.name" "m2sxxx"
+	if [ "$ONEUI" = "80500" ] ||  "$ONEUI" = "90000" ]; then
+		echo -e "- Adding S26+ spoofer."
+		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.product.device" "m2s"
+		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.product.system.model" "SM-S947B"
+		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.product.system.name" "m2sxxx"
+	fi
+	
+	if [ "$ONEUI" = "80000" ] ||  "$ONEUI" = "70000" ]; then
+		echo -e "- Adding S25+ spoofer."
+		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.product.device" "pa2q"
+		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.product.system.model" "SM-S936B"
+		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.product.system.name" "pa2qxxx"
+	fi
+	
+	if [ "$ONEUI" = "601*" ]; then
+		echo -e "- Adding S24+ spoofer."
+		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.product.device" "e2s"
+		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.product.system.model" "SM-S926B"
+		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.product.system.name" "e2sxxx"
+	else
+		echo -e "- Adding S23+ spoofer."
+		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.product.device" "dm2q"
+		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.product.system.model" "SM-S916B"
+		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.product.system.name" "dm2qxxx"
 	
 	if [ "$STOCK_DEVICE" = "A24-A15-A16" ]; then
 		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.midas.device" "a24"
@@ -3220,6 +3226,19 @@ APPLY_CUSTOM_FEATURES() {
 		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.lmk.use_psi" "false"
 		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.factory.model" "SM-A025F"
 		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.surface_flinger.supports_background_blur" "1"
+		echo -e "- forcing adb cuz the author device display is dead."
+		BUILD_PROP "$EXTRACTED_FIRM_DIR" "product" "persist.sys.usb.config" "adb"
+		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.adb.secure" "0"
+		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.logd.kernel" "true"
+		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "persist.log.semlevel" "true"
+		USB_RC="${EXTRACTED_FIRM_DIR}/system/system/etc/init/hw/init.usb.rc"
+		if [ -f "$USB_RC" ] && ! grep -q "persist.vendor.radio.port_index" "$USB_RC"; then
+			{
+				echo ""
+				echo 'on property:persist.vendor.radio.port_index=""'
+				echo "    setprop sys.usb.config adb"
+			} >> "$USB_RC"
+		fi
 	fi
 
 	local ONEUI=$(GET_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.build.version.oneui")
@@ -3241,6 +3260,16 @@ APPLY_CUSTOM_FEATURES() {
 	if [ "$ONEUI" = "60000" ]; then
 		echo -e "- LemonUI Diamond v1.1 "
 		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.build.display.id" "LemonUI Diamond v1.1 [${B_ID}.${B_V}] 01 March 2024"
+	fi
+	
+	if [ "$ONEUI" = "601*" ]; then
+		echo -e "- LemonUI Fenix v2 "
+		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.build.display.id" "LemonUI Fenix v2 [${B_ID}.${B_V}] 01 March 2025"
+	fi
+	
+	if [ "$ONEUI" = "70000" ]; then
+		echo -e "- LemonUI Paradigm v1 "
+		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.build.display.id" "LemonUI Paradigm v1 [${B_ID}.${B_V}] 05 September 2026"
 	fi
 	
 	if [ "$ONEUI" = "80000" ]; then
