@@ -3231,9 +3231,7 @@ APPLY_CUSTOM_FEATURES() {
 	local ONEUI=$(GET_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.build.version.oneui")
 
 	if [ "$STOCK_DEVICE" = "a02q-m02q" ]; then
-		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.lmk.use_psi" "false"
 		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.factory.model" "SM-A025F"
-		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.surface_flinger.supports_background_blur" "1"
 		echo -e "- forcing adb cuz the author device display is dead."
 		BUILD_PROP "$EXTRACTED_FIRM_DIR" "product" "persist.sys.usb.config" "adb"
 		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.adb.secure" "0"
