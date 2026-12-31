@@ -311,28 +311,36 @@ jobs:
           FLASH_DIR="$WORK_DIR/flashable"
           mkdir -p "$FLASH_DIR"
 
-          # Clone img2sdat
-          git clone --depth=1 https://github.com/xpirt/img2sdat.git "$WORK_DIR/img2sdat"
+          if [ "$COMPRESS_IMG" = "br" ]; then
+              # Clone img2sdat
+              git clone --depth=1 https://github.com/xpirt/img2sdat.git "$WORK_DIR/img2sdat"
 
-          # Generate dynamic_partitions_op_list from actual .img sizes
-          : > "$FLASH_DIR/dynamic_partitions_op_list"
-          for part in system product system_ext; do
-              img="$OUT_DIR/${part}.img"
-              [ -f "$img" ] || continue
-              SIZE=$(stat -c%s "$img")
-              echo "resize $part $SIZE" >> "$FLASH_DIR/dynamic_partitions_op_list"
+              # Generate dynamic_partitions_op_list from actual .img sizes
+              : > "$FLASH_DIR/dynamic_partitions_op_list"
+              for part in system product system_ext; do
+                  img="$OUT_DIR/${part}.img"
+                  [ -f "$img" ] || continue
+                  SIZE=$(stat -c%s "$img")
+                  echo "resize $part $SIZE" >> "$FLASH_DIR/dynamic_partitions_op_list"
 
-              # Convert raw img -> sparse img -> .new.dat + .transfer.list -> .new.dat.br
-              echo "- Processing $part ($(numfmt --to=iec "$SIZE"))..."
-              img2simg "$img" "$WORK_DIR/${part}.sparse.img"
-              rm -f "$img"
-              python3 "$WORK_DIR/img2sdat/img2sdat.py" "$WORK_DIR/${part}.sparse.img" -o "$FLASH_DIR" -v 4 -p "$part"
-              rm -f "$WORK_DIR/${part}.sparse.img"
-              echo "- Compressing ${part}.new.dat with brotli (-q 3 -w 22)..."
-              brotli -q 3 -w 22 "$FLASH_DIR/${part}.new.dat" -o "$FLASH_DIR/${part}.new.dat.br"
-              rm -f "$FLASH_DIR/${part}.new.dat"
-              echo "- Done: ${part}.new.dat.br ($(du -h "$FLASH_DIR/${part}.new.dat.br" | cut -f1))"
-          done
+                  # Convert raw img -> sparse img -> .new.dat + .transfer.list -> .new.dat.br
+                  echo "- Processing $part ($(numfmt --to=iec "$SIZE"))..."
+                  img2simg "$img" "$WORK_DIR/${part}.sparse.img"
+                  rm -f "$img"
+                  python3 "$WORK_DIR/img2sdat/img2sdat.py" "$WORK_DIR/${part}.sparse.img" -o "$FLASH_DIR" -v 4 -p "$part"
+                  rm -f "$WORK_DIR/${part}.sparse.img"
+                  echo "- Compressing ${part}.new.dat with brotli (-q 3 -w 22)..."
+                  brotli -q 3 -w 22 "$FLASH_DIR/${part}.new.dat" -o "$FLASH_DIR/${part}.new.dat.br"
+                  rm -f "$FLASH_DIR/${part}.new.dat"
+                  echo "- Done: ${part}.new.dat.br ($(du -h "$FLASH_DIR/${part}.new.dat.br" | cut -f1))"
+              done
+          else
+              echo "- Skipping .new.dat.br conversion (COMPRESS_IMG='$COMPRESS_IMG'), keeping raw .img files."
+              for img in "$OUT_DIR"/*.img; do
+                  [ -f "$img" ] || continue
+                  mv -f "$img" "$FLASH_DIR/"
+              done
+          fi
 
           # Copy everything from fzip/ (META-INF, boot.img, optics.img, up_param.img, vbmeta.img, etc.)
           cp -r "${GITHUB_WORKSPACE}/fzip/." "$FLASH_DIR/"
