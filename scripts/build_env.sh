@@ -3185,33 +3185,32 @@ APPLY_CUSTOM_FEATURES() {
 	BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "fw.max_users" "5"
 	BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "fw.show_multiuserui" "1"
 
+	local ONEUI=$(GET_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.build.version.oneui")
+	local TARGET_ROM_FLOATING_FEATURE="${EXTRACTED_FIRM_DIR}/system/system/etc/floating_feature.xml"
+
 	if [ "$ONEUI" = "80500" ] || [ "$ONEUI" = "90000" ]; then
 		echo -e "- Adding S26+ spoofer."
 		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.product.device" "m2s"
 		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.product.system.model" "SM-S947B"
 		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.product.system.name" "m2sxxx"
-	fi
-	
-	if [ "$ONEUI" = "80000" ] ||  "$ONEUI" = "70000" ]; then
+	elif [ "$ONEUI" = "80000" ] || [ "$ONEUI" = "70000" ]; then
 		echo -e "- Adding S25+ spoofer."
 		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.product.device" "pa2q"
 		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.product.system.model" "SM-S936B"
 		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.product.system.name" "pa2qxxx"
-		UPDATE_FLOATING_FEATURE "$TARGET_ROM_FLOATING_FEATURE" "SEC_FLOATING_FEATURE_SETTINGS_CONFIG_BRAND_NAME" "Galaxy S25+"
-	fi
-	
-	if [ "$ONEUI" = "601*" ]; then
+		[ -f "$TARGET_ROM_FLOATING_FEATURE" ] && UPDATE_FLOATING_FEATURE "$TARGET_ROM_FLOATING_FEATURE" "SEC_FLOATING_FEATURE_SETTINGS_CONFIG_BRAND_NAME" "Galaxy S25+"
+	elif [[ "$ONEUI" == 601* ]]; then
 		echo -e "- Adding S24+ spoofer."
 		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.product.device" "e2s"
 		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.product.system.model" "SM-S926B"
 		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.product.system.name" "e2sxxx"
-		UPDATE_FLOATING_FEATURE "$TARGET_ROM_FLOATING_FEATURE" "SEC_FLOATING_FEATURE_SETTINGS_CONFIG_BRAND_NAME" "Galaxy S24+"
+		[ -f "$TARGET_ROM_FLOATING_FEATURE" ] && UPDATE_FLOATING_FEATURE "$TARGET_ROM_FLOATING_FEATURE" "SEC_FLOATING_FEATURE_SETTINGS_CONFIG_BRAND_NAME" "Galaxy S24+"
 	else
 		echo -e "- Adding S23+ spoofer."
 		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.product.device" "dm2q"
 		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.product.system.model" "SM-S916B"
 		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.product.system.name" "dm2qxxx"
-		UPDATE_FLOATING_FEATURE "$TARGET_ROM_FLOATING_FEATURE" "SEC_FLOATING_FEATURE_SETTINGS_CONFIG_BRAND_NAME" "Galaxy S23+"
+		[ -f "$TARGET_ROM_FLOATING_FEATURE" ] && UPDATE_FLOATING_FEATURE "$TARGET_ROM_FLOATING_FEATURE" "SEC_FLOATING_FEATURE_SETTINGS_CONFIG_BRAND_NAME" "Galaxy S23+"
 	fi
 	
 	if [ "$STOCK_DEVICE" = "A24-A15-A16" ]; then
