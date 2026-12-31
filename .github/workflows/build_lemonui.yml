@@ -323,10 +323,15 @@ jobs:
               echo "resize $part $SIZE" >> "$FLASH_DIR/dynamic_partitions_op_list"
 
               # Convert raw img -> sparse img -> .new.dat + .transfer.list -> .new.dat.br
+              echo "- Processing $part ($(numfmt --to=iec "$SIZE"))..."
               img2simg "$img" "$WORK_DIR/${part}.sparse.img"
+              rm -f "$img"
               python3 "$WORK_DIR/img2sdat/img2sdat.py" "$WORK_DIR/${part}.sparse.img" -o "$FLASH_DIR" -v 4 -p "$part"
-              brotli -q 5 "$FLASH_DIR/${part}.new.dat" -o "$FLASH_DIR/${part}.new.dat.br"
-              rm -f "$FLASH_DIR/${part}.new.dat" "$WORK_DIR/${part}.sparse.img" "$img"
+              rm -f "$WORK_DIR/${part}.sparse.img"
+              echo "- Compressing ${part}.new.dat with brotli (-q 3 -w 22)..."
+              brotli -q 3 -w 22 "$FLASH_DIR/${part}.new.dat" -o "$FLASH_DIR/${part}.new.dat.br"
+              rm -f "$FLASH_DIR/${part}.new.dat"
+              echo "- Done: ${part}.new.dat.br ($(du -h "$FLASH_DIR/${part}.new.dat.br" | cut -f1))"
           done
 
           # Copy everything from fzip/ (META-INF, boot.img, optics.img, up_param.img, vbmeta.img, etc.)
