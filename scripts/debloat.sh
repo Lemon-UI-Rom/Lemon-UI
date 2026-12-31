@@ -70,7 +70,7 @@ GOOGLE_APPS=(
 "SpeechServicesByGoogle" "Maps" "Duo" "Photos" "YouTube" "Gmail2"
 "AssistantShell" "DuoStub"
 "GoogleCalendarSyncAdapter"
-"YourPhone_Stub" "AndroidAutoStub" "FamilyLinkParentalControls"
+"YourPhone_Stub" "FamilyLinkParentalControls"
 "AndroidSystemIntelligence" "GoogleRestore" "SamsungMessages"
 "SearchSelector" "PlayAutoInstallConfig"
 )
