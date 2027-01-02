@@ -776,12 +776,26 @@ APPLY_PATCHES() {
 
     echo -e "Checking patches for $JAR_NAME from: $PATCH_DIR"
 
+    local ONEUI=""
+    if [ -n "$FIRM_DIR" ] && [ -d "$FIRM_DIR" ]; then
+        ONEUI="$(GET_PROP "$FIRM_DIR" "system" "ro.build.version.oneui")"
+    fi
+
     local PATCH_FILES=$(find "$PATCH_DIR" -maxdepth 1 -type f \( -name "*.patch" -o -name "*.diff" \) 2>/dev/null | sort)
 
     if [ -n "$PATCH_FILES" ]; then
         for PATCH_FILE in $PATCH_FILES; do
             [ -f "$PATCH_FILE" ] || continue
             local PATCH_NAME="$(basename "$PATCH_FILE")"
+
+            if [[ "$PATCH_NAME" =~ ^([0-9]{5})- ]]; then
+                local PATCH_VER="${BASH_REMATCH[1]}"
+                if [ -n "$ONEUI" ] && [ "$ONEUI" != "$PATCH_VER" ]; then
+                    echo -e "- Skipping patch: $PATCH_NAME (requires OneUI $PATCH_VER, got $ONEUI)"
+                    continue
+                fi
+            fi
+
             echo -e "- Applying patch: $PATCH_NAME"
 
             local APPLIED=false
