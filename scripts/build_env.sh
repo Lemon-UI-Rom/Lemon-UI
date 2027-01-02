@@ -3289,7 +3289,7 @@ APPLY_CUSTOM_FEATURES() {
 	
 	if [ "$ONEUI" = "601*" ]; then
 		echo -e "- LemonUI Fenix v2 "
-		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.build.display.id" "LemonUI Fenix v2 [${B_ID}.${B_V}] 01 March 2025"
+		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.build.display.id" "LemonUI Fenix v2 [${B_ID}.${B_V}] 01 April 2025"
 	fi
 	
 	if [ "$ONEUI" = "70000" ]; then
