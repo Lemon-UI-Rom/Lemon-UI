@@ -2113,6 +2113,8 @@ APPLY_CUSTOM_FLOATING_FEATURE() {
     UPDATE_FLOATING_FEATURE "$TARGET_ROM_FLOATING_FEATURE" "SEC_FLOATING_FEATURE_LAUNCHER_CONFIG_ANIMATION_TYPE" "HighEnd"
 
 	#========== DEKNOX ==========#
+	UPDATE_FLOATING_FEATURE "$TARGET_ROM_FLOATING_FEATURE" "SEC_FLOATING_FEATURE_COMMON_CONFIG_SMARTTUTOR_PACKAGES_PATH" ""
+	UPDATE_FLOATING_FEATURE "$TARGET_ROM_FLOATING_FEATURE" "SEC_FLOATING_FEATURE_CONTEXTSERVICE_ENABLE_SURVEY_MODE" "FALSE"
 	UPDATE_FLOATING_FEATURE "$TARGET_ROM_FLOATING_FEATURE" "SEC_FLOATING_FEATURE_FRAMEWORK_SUPPORT_BLOCKCHAIN_SERVICE" "FALSE"
 
     #========== AOD ==========#
@@ -3179,10 +3181,7 @@ APPLY_CUSTOM_FEATURES() {
 		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.security.mdf.ux" ""
 		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.security.fips.ux" "Disabled"
 		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.security.fips_bssl.ver" ""
-		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.security.fips_skc.ver" ""
-		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.security.fips_scrypto.ver" ""
-		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.config.dmverity" "N"
-		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.config.iccc_version" "iccc_disabled"
+		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.config.iccc_version" ""
 		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "wlan.wfd.hdcp" "disable"
 	fi
 
@@ -3248,10 +3247,10 @@ APPLY_CUSTOM_FEATURES() {
 	if [ "$STOCK_DEVICE" = "a02q-m02q" ]; then
 		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.factory.model" "SM-A025F"
 		echo -e "- forcing adb cuz the author device display is dead."
-		BUILD_PROP "$EXTRACTED_FIRM_DIR" "product" "persist.sys.usb.config" "adb"
+		BUILD_PROP "$EXTRACTED_FIRM_DIR" "product" "persist.sys.usb.config" "mtp,conn_gadget,adb"
 		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.adb.secure" "0"
-		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.logd.kernel" "true"
-		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "persist.log.semlevel" "true"
+		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system_dlkm" "persist.sys.usb.config" "mtp,adb"
+		BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "persist.log.semlevel" "0xFFFFFFFF"
 		USB_RC="${EXTRACTED_FIRM_DIR}/system/system/etc/init/hw/init.usb.rc"
 		if [ -f "$USB_RC" ] && ! grep -q "persist.vendor.radio.port_index" "$USB_RC"; then
 			{
